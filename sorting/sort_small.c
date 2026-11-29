@@ -1,79 +1,86 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_selection.c                                   :+:      :+:    :+:   */
+/*   sort_small.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:44 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/19 14:16:06 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/20 17:53:11 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int ft_is_sorted(t_data *stack)
+int	ft_is_sorted(t_data *a)
 {
-    t_stack *node;
+	t_stack	*node;
 
-    if (!stack || !stack->stack || !stack->stack->next)
-        return (1);
-    node = stack->stack;
-    while (node->next)
-    {
-        if (node->value > node->next->value)
-            return (0);
-        node = node->next;
-    }
-    return (1);
+	if (!a || !a->stack || !a->stack->next)
+		return (1);
+	node = a->stack;
+	while (node->next)
+	{
+		if (node->value > node->next->value)
+			return (0);
+		node = node->next;
+	}
+	return (1);
 }
 
-static int ft_min_position(t_data *stack)
+static int	ft_min_position(t_data *a)
 {
-    t_stack *node = stack->stack;
-    int min = node->value;
-    int pos = 0;
-    int min_pos = 0;
+	t_stack	*node;
+	int		min;
+	int		pos;
+	int		min_pos;
 
-    while (node)
-    {
-        if (node->value < min)
-        {
-            min = node->value;
-            min_pos = pos;
-        }
-        pos++;
-        node = node->next;
-    }
-    return (min_pos);
+	node = a->stack;
+	min = node->value;
+	pos = 0;
+	min_pos = 0;
+	while (node)
+	{
+		if (node->value < min)
+		{
+			min = node->value;
+			min_pos = pos;
+		}
+		pos++;
+		node = node->next;
+	}
+	return (min_pos);
 }
 
-static void ft_min_to_top(t_data *stack)
+static void	ft_min_to_top(t_data *a, int pos)
 {
-    int pos = ft_min_position(stack);
+	int	reverse;
 
-    if (pos <= stack->size_stack / 2)
-    {
-        while (pos-- > 0)
-            ft_ra(stack);
-    }
-    else
-    {
-        pos = stack->size_stack - pos;
-        while (pos-- > 0)
-            ft_rra(stack);
-    }
+	reverse = a->size_stack - pos;
+	if (pos <= reverse)
+	{
+		while (pos-- > 0)
+			ft_ra(a);
+	}
+	else
+	{
+		while (reverse-- > 0)
+			ft_rra(a);
+	}
 }
 
-void ft_sort_selection(t_data *a, t_data *b)
+void	ft_sort_selection(t_data *a, t_data *b)
 {
-    if (!a || !b || ft_is_sorted(a))
-        return;
-    while (a->size_stack > 1)
-    {
-        ft_min_to_top(a);
-        ft_pb(a, b);
-    }
-    while (b->stack)
-        ft_pa(a, b);
+	int	pos;
+
+	if (!a || !b || !a->stack || ft_is_sorted(a))
+		return ;
+	while (a->size_stack > 1)
+	{
+		pos = ft_min_position(a);
+		ft_min_to_top(a, pos);
+		ft_pb(a, b);
+	}
+	while (b->stack)
+		ft_pa(a, b);
 }

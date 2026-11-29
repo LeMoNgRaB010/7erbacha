@@ -33,4 +33,3 @@ int	ft_check_duplicates(t_data *data)
 	}
 	return (1);
 }
-

@@ -6,23 +6,20 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:39 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/19 14:46:35 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/19 18:29:31 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	ft_get_passes_nb(int nb)
+int	ft_get_passes_nb(int size)
 {
-	int	len;
+	int	bits;
 
-	len = 0;
-	while (nb > 0)
-	{
-		len++;
-		nb = nb >> 1;
-	}
-	return (len);
+	bits = 0;
+	while ((size - 1) >> bits)
+		bits++;
+	return (bits);
 }
 
 void	ft_sort_radix(t_data *stack_a, t_data *stack_b)
@@ -32,12 +29,16 @@ void	ft_sort_radix(t_data *stack_a, t_data *stack_b)
 	int	bit;
 	int	i;
 
+	if (!stack_a || !stack_b || !stack_a->stack)
+		return ;
+	if (ft_is_sorted(stack_a))
+		return ;
 	size = stack_a->size_stack;
 	if (size <= 1)
 		return ;
 	if (!ft_index_stack(stack_a))
 		return ;
-	max_bits = ft_get_passes_nb(size - 1);
+	max_bits = ft_get_passes_nb(size);
 	bit = 0;
 	while (bit < max_bits)
 	{

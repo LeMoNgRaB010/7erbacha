@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:48 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/19 14:17:05 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/19 18:28:29 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,4 +129,20 @@ t_data *ft_create_empty_stack(void)
     stack->stack = NULL;
     stack->size_stack = 0;
     return (stack);
+}
+
+int	ft_is_sorted(t_data *a)
+{
+	t_stack	*node;
+
+	if (!a || !a->stack || !a->stack->next)
+		return (1);
+	node = a->stack;
+	while (node->next)
+	{
+		if (node->value > node->next->value)
+			return (0);
+		node = node->next;
+	}
+	return (1);
 }

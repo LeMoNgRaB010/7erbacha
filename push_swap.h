@@ -61,6 +61,9 @@ int ft_index_stack(t_data *stack);
 int *ft_copy_stack_to_array(t_data *stack);
 
 int ft_count_inversions(int *arr, int size);
-double ft_disorder(int *arr, int size);
+double	ft_disorder(t_data *data);
+
+int	ft_is_sorted(t_data *a);
+
 
 #endif
