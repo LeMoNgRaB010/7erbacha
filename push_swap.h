@@ -3,6 +3,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+#include "Libft/libft.h"
 
 typedef struct s_stack
 {
@@ -52,7 +53,8 @@ int ft_check_duplicates(t_data *data);
 void ft_sort(t_data *data, t_options *options);
 void ft_sort_selection(t_data *a, t_data *b);
 void ft_sort_chunk(t_data *a, t_data *b);
-void ft_sort_radix(t_data *a, t_data *b);
+//void ft_sort_radix(t_data *a, t_data *b);
+void	ft_sort_radix(t_data *stack_a, t_data *stack_b);
 void ft_sort_simple(t_data *a);
 void ft_sort_medium(t_data *a);
 void ft_sort_complex(t_data *a);

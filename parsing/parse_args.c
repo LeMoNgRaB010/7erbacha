@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:30 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 16:22:32 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:19:35 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../Libft/libft.h"
+#include "../Libft/libft.h"
 #include "../push_swap.h"
 
 static void	ft_init_options(t_options *options)

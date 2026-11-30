@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:48 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/19 18:28:29 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:33:03 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,18 +131,18 @@ t_data *ft_create_empty_stack(void)
     return (stack);
 }
 
-int	ft_is_sorted(t_data *a)
-{
-	t_stack	*node;
+// int	ft_is_sorted(t_data *a)
+// {
+// 	t_stack	*node;
 
-	if (!a || !a->stack || !a->stack->next)
-		return (1);
-	node = a->stack;
-	while (node->next)
-	{
-		if (node->value > node->next->value)
-			return (0);
-		node = node->next;
-	}
-	return (1);
-}
+// 	if (!a || !a->stack || !a->stack->next)
+// 		return (1);
+// 	node = a->stack;
+// 	while (node->next)
+// 	{
+// 		if (node->value > node->next->value)
+// 			return (0);
+// 		node = node->next;
+// 	}
+// 	return (1);
+// }

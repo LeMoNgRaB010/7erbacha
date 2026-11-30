@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 20:26:57 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 17:01:18 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:20:29 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ double	ft_disorder(t_data *data)
 	if (!data || data->size_stack < 2)
 		return (0.0);
 	mistakes = 0;
+	total_pairs = 0;
 	current = data->stack;
 	while (current)
 	{

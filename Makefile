@@ -26,7 +26,8 @@ SRC = main.c \
       sorting/sort_chunk.c \
       sorting/sort_radix.c \
       sorting/sort_utils.c \
-      metrics/disorder.c
+      metrics/disorder.c \
+	  bench/bench.c
 
 OBJ = $(SRC:.c=.o)
 

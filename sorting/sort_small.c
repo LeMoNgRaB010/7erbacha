@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sort_small.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:44 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/20 17:53:11 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:32:31 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	ft_is_sorted(t_data *a)
+/*int	ft_is_sorted(t_data *a)  // hadi a zayda   
 {
 	t_stack	*node;
 
@@ -26,7 +26,7 @@ int	ft_is_sorted(t_data *a)
 		node = node->next;
 	}
 	return (1);
-}
+}*/
 
 static int	ft_min_position(t_data *a)
 {
@@ -73,7 +73,7 @@ void	ft_sort_selection(t_data *a, t_data *b)
 {
 	int	pos;
 
-	if (!a || !b || !a->stack || ft_is_sorted(a))
+	if (!a || !b || !a->stack || ft_disorder(a) == 0.0)
 		return ;
 	while (a->size_stack > 1)
 	{
