@@ -5,28 +5,37 @@
 # include <unistd.h>
 #include "Libft/libft.h"
 
-typedef struct s_data
-{
-    int value;
-    int index;
-    struct s_stack *next;
-} t_data;
 
-typedef struct s_stack
-{
-    t_stack *stack;
-    int size_stack;
-} t_stack;
 
-typedef struct s_options
-{
-    int simple;
-    int medium;
-    int complex;
-    int adaptive;
-} t_options;
+typedef struct {
+t_list *head;
+int length;
+}stack;
 
-void ft_push(t_data *top, int value);
+
+double	ft_disorder(t_data *data);
+// typedef struct s_data
+// {
+//     int value;
+//     int index;
+//     struct t_data **next;
+// } t_data;
+
+// typedef struct s_stack
+// {
+//     t_data *head;
+//     int size_stack;
+// } t_stack;
+
+// typedef struct s_options
+// {
+//     int simple;
+//     int medium;
+//     int complex;
+//     int adaptive;
+// } t_options;
+
+/*void ft_push(t_data *top, int value);
 int ft_pop(t_data *top, int *value);
 void ft_free_stack(t_data *top);
 void ft_display_stack(t_data *top);
@@ -66,6 +75,6 @@ int ft_count_inversions(int *arr, int size);
 double	ft_disorder(t_data *data);
 
 int	ft_is_sorted(t_data *a);
-
+*/
 
 #endif
