@@ -5,18 +5,18 @@
 # include <unistd.h>
 #include "Libft/libft.h"
 
-typedef struct s_stack
+typedef struct s_data
 {
     int value;
     int index;
     struct s_stack *next;
-} t_stack;
+} t_data;
 
-typedef struct s_data
+typedef struct s_stack
 {
     t_stack *stack;
     int size_stack;
-} t_data;
+} t_stack;
 
 typedef struct s_options
 {
