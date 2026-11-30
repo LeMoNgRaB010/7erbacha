@@ -52,7 +52,7 @@ static int	ft_min_position(t_data *a)
 	return (min_pos);
 }
 
-static void	ft_min_to_top(t_data *a, int pos)
+static void	ft_min_to_top(t_data *a, int pos,t_bench *bench)
 {
 	int	reverse;
 
@@ -69,7 +69,7 @@ static void	ft_min_to_top(t_data *a, int pos)
 	}
 }
 
-void	ft_sort_selection(t_data *a, t_data *b)
+void	ft_sort_selection(t_data *a, t_data *b, t_bench *bench)
 {
 	int	pos;
 

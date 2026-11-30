@@ -27,16 +27,21 @@ static int	ft_swap(t_data *stack)
 	return (1);
 }
 
-void	ft_sa(t_data *a)
+void	ft_sa(t_data *a,bench_s *bench)
 {
-	if (ft_swap(a))
+	if (ft_swap(a)){
 		write(1, "sa\n", 3);
+	   bench->numop.sa++;
+	}
 }
 
-void	ft_sb(t_data *b)
+void	ft_sb(t_data *b, bench_s *bench)
 {
 	if (ft_swap(b))
+	{
 		write(1, "sb\n", 3);
+		bench->numop.sb++;
+	}
 }
 
 void	ft_ss(t_data *a, t_data *b)

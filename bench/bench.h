@@ -15,13 +15,31 @@
 
 #include "../push_swap.h"
 
-typedef struct bench_s
+typedef struct s_opcount
+{
+    int sa;
+    int sb;              //, pa, pb, ra, rb, rr, rra, rrb,rrr
+    int pa;
+    int pb;
+    int ra;
+    int rb;
+    int rr;
+    int rra;
+    int rrb;
+    int rrr;
+}t_opcount;
+
+typedef struct s_bbench
 {
 int porcentage;
 t_options *start_used;
-int totatl_op;
-int arr[12];
+t_opcount numop;
+int total_op;
 }t_bench;
+
+
+// i should add ssome init struct
+
 
 void display_bench(t_bench *bench, t_data *stack_a,t_options *option);
 /*typedef struct s_num_op

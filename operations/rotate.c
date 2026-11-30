@@ -29,19 +29,25 @@ static int	ft_rotate(t_data *stack)
 	return (1);
 }
 
-void	ft_ra(t_data *a)
+void	ft_ra(t_data *a, bench_s *bench)
 {
 	if (ft_rotate(a))
+	{
 		write(1, "ra\n", 3);
+		bench->numop.ra++;
+	} 
 }
 
-void	ft_rb(t_data *b)
+void	ft_rb(t_data *b, bench_s *bench)
 {
 	if (ft_rotate(b))
+	{
 		write(1, "rb\n", 3);
+		bench->numop.rb++;
+	}
 }
 
-void	ft_rr(t_data *a, t_data *b)
+void	ft_rr(t_data *a, t_data *b, bench_s *bench)
 {
 	int	changed;
 
@@ -49,5 +55,8 @@ void	ft_rr(t_data *a, t_data *b)
 	if (ft_rotate(b))
 		changed = 1;
 	if (changed)
+	{
 		write(1, "rr\n", 3);
+		bench->numop.rr++;
+	}
 }

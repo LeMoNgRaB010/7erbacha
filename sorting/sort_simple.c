@@ -12,14 +12,14 @@
 
 #include "../push_swap.h"
 
-void	ft_sort_simple(t_data *stack_a)
+void	ft_sort_simple(t_data *stack_a, t_bench *bench)
 {
 	t_data	*stack_b;
 
 	stack_b = ft_create_empty_stack();
 	if (!stack_b)
 		return ;
-	ft_sort_selection(stack_a, stack_b);
+	ft_sort_selection(stack_a, stack_b, bench);
 	ft_free_stack(stack_b);
 	free(stack_b);
 }

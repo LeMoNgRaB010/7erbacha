@@ -35,8 +35,8 @@ t_data *ft_create_empty_stack(void);
 
 void ft_pa(t_data *a, t_data *b);
 void ft_pb(t_data *a, t_data *b);
-void ft_sa(t_data *a);
-void ft_sb(t_data *b);
+void ft_sa(t_data *a, bench_s *bench);
+void ft_sb(t_data *b, bench_s *bench);
 void ft_ss(t_data *a, t_data *b);
 void ft_ra(t_data *a);
 void ft_rb(t_data *b);
