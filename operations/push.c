@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:21:14 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 16:21:15 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:31:23 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,8 @@ void	ft_pa(t_data *a, t_data *b)
 	a->stack = node;
 	a->size_stack++;
 	write(1, "pa\n", 3);
+    if (a->bench.enabled)
+        a->bench.pa++;
 }
 
 void	ft_pb(t_data *a, t_data *b)
@@ -40,4 +42,6 @@ void	ft_pb(t_data *a, t_data *b)
 	b->stack = node;
 	b->size_stack++;
 	write(1, "pb\n", 3);
+    if (b->bench.enabled)
+        b->bench.pb++;
 }

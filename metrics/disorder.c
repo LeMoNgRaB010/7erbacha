@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 20:26:57 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 17:01:18 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:03:28 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,7 @@ double	ft_disorder(t_data *data)
 		}
 		current = current->next;
 	}
+    if (data->bench.enabled)
+		data->bench.disorder = (double)mistakes / total_pairs;
 	return ((double)mistakes / total_pairs);
 }

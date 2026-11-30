@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:30 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 16:22:32 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:35:05 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ static void	ft_init_options(t_options *options)
 	options->medium = 0;
 	options->complex = 0;
 	options->adaptive = 1;
+	options->bench = 0;
 }
 
 int	ft_is_option(char *arg)
@@ -33,6 +34,8 @@ int	ft_is_option(char *arg)
 		return (1);
 	if (!ft_strncmp(arg, "--adaptive", 11))
 		return (1);
+	if (!ft_strncmp(arg, "--bench", 8))
+		return (1);
 	return (0);
 }
 
@@ -46,6 +49,8 @@ static void	ft_set_option(char *arg, t_options *options)
 		options->complex = 1;
 	else if (!ft_strncmp(arg, "--adaptive", 11))
 		options->adaptive = 1;
+	else if (!ft_strncmp(arg, "--bench", 8))
+		options->bench = 1;
 }
 
 int	ft_parse_options(int ac, char **av, t_options *options)

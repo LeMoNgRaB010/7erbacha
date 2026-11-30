@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:21:49 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 16:21:51 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:24:52 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,21 @@ static int	ft_swap(t_data *stack)
 void	ft_sa(t_data *a)
 {
 	if (ft_swap(a))
+	{
+		if (a->bench.enabled)
+			a->bench.sa++;
 		write(1, "sa\n", 3);
+	}
 }
 
 void	ft_sb(t_data *b)
 {
 	if (ft_swap(b))
+	{
+		if (b->bench.enabled)
+			b->bench.sb++;
 		write(1, "sb\n", 3);
+	}
 }
 
 void	ft_ss(t_data *a, t_data *b)
@@ -47,5 +55,9 @@ void	ft_ss(t_data *a, t_data *b)
 	if (ft_swap(b))
 		changed = 1;
 	if (changed)
+	{
+		if (a->bench.enabled)
+			a->bench.ss++;
 		write(1, "ss\n", 3);
+	}
 }
