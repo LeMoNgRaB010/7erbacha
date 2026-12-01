@@ -4,16 +4,78 @@
 # include <stdlib.h>
 # include <unistd.h>
 #include "Libft/libft.h"
-
-
+//sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb,rrr
+enum ops_index{
+sa,
+sb,
+ss,
+pa,
+pb,
+ra,
+rb,
+rr,
+rra,
+rrb,
+rrr
+};
 
 typedef struct {
 t_list *head;
 int length;
 }stack;
 
+typedef struct
+{
+    int porcentage;
+    char str[20];
+    int total_ops;
+    int arr[11];  /// allocation bench init 
+}bench;
 
-double	ft_disorder(t_data *data);
+double	ft_disorder(stack *stack);
+// stack operations
+void push(stack *stack, t_list *node);
+t_list *pop(stack *stack);
+void stack_init(stack **stack,int argc, char **argv);
+void push_a(stack *stackA, stack *stackB, bench *benvar);
+void push_b(stack *stackA, stack *stackB, bench *benvar);
+void printf_stack(stack *stack); // hadi at7ayed a debugg
+void clear_stack(stack **stack);
+t_list *peek(stack *stack);
+// bench functions
+bench *bench_init(stack *stackA);
+void print_bench(bench *benvar);
+
+// opeations push.c
+void swap_a(stack *stackA, bench *benvar);
+void swap_b(stack *stackB, bench *benvar);
+// operations helpers
+void swap_helper(stack *stack);
+void rotate_helper(stack *stack);
+void reverse_rotate_helper(stack *stack);
+
+// rotations.c
+void rotate_a(stack *stackA, bench *benvar);
+void rotate_b(stack *stackB, bench *benvar);
+void rotate_rr(stack *stackA, stack *stackB, bench *benvar);
+void reverse_rotate_a(stack *stackA, bench *benvar);
+void reverse_rotate_b(stack *stackB, bench *benvar);
+void reverse_rotate_rrr(stack *stackA, stack *stackB, bench *benvar);
+
+// sorting helper.c
+void assign_index(stack *stack);
+
+// simple algo 
+void selection_sort(stack *stackA, stack *stackB, bench *benvar);
+int return_number_position(stack *stack, int smallindex);
+void push_back(stack *stackA, stack *stackB,bench *benvar);
+
+// medium algo
+void make_chunks(stack *stackA, stack *stackB, bench *benvar);
+void chunk_sort(stack *stackA, stack *stackB, bench *benvar);
+
+// complex algo 
+void radix_sort(stack *stackA, stack *stackB, bench *benvar, int nshift);
 // typedef struct s_data
 // {
 //     int value;

@@ -7,8 +7,18 @@ FT_PRINTF = $(FT_PRINTF_DIR)/libftprintf.a
 LIBFT = $(LIBFT_DIR)/libft.a
 INCLUDES = -I. -I$(FT_PRINTF_DIR) -I$(LIBFT_DIR)
 
-SRC = main.c \
-      parsing/parse_args.c \
+SRC = main2.c \
+      operations_v2/stack_operations.c \
+      operations_v2/push.c \
+      operations_v2/rotations.c \
+      operations_v2/operations_helper.c \
+      sorting_v2/helpers.c \
+      sorting_v2/simple_algorithm.c \
+      sorting_v2/medium_algorithm.c \
+      sorting_v2/complex_algorithm.c \
+       metrics/disorder.c \
+      bench/bench.c \
+      #parsing/parse_args.c \
       parsing/parse_number.c \
       parsing/check_duplicates.c \
       stack/stack_init.c \

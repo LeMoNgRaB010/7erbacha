@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 11:39:08 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/10/27 10:21:03 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/01 00:26:08 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@
 
 typedef struct s_list
 {
-	void			*content;
+	int				content;
+	int				index;
 	struct s_list	*next;
 }					t_list;
 
@@ -62,15 +63,15 @@ void				ft_putstr_fd(char *s, int fd);
 void				ft_putendl_fd(char *s, int fd);
 void				ft_putnbr_fd(int n, int fd);
 
-t_list				*ft_lstnew(void *content);
+t_list				*ft_lstnew(int content);
 void				ft_lstadd_front(t_list **lst, t_list *new);
 unsigned int		ft_lstsize(t_list *lst);
 t_list				*ft_lstlast(t_list *lst);
 void				ft_lstadd_back(t_list **lst, t_list *new);
-void				ft_lstdelone(t_list *lst, void (*del)(void *));
-void				ft_lstclear(t_list **lst, void (*del)(void *));
-void				ft_lstiter(t_list *lst, void (*f)(void *));
-t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
-						void (*del)(void *));
+void				ft_lstdelone(t_list *lst, void (*del)(int));
+void				ft_lstclear(t_list **lst, void (*del)(int));
+void				ft_lstiter(t_list *lst, void (*f)(int));
+t_list				*ft_lstmap(t_list *lst, int (*f)(int),
+						void (*del)(int));
 
 #endif
