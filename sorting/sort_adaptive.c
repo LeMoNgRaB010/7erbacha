@@ -6,24 +6,24 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 20:43:23 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 16:28:47 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:52:09 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ft_sort_adaptive(t_data *data)
+void	ft_sort_adaptive(stack *stack_A, stack *stack_B, bench *bench_vr)
 {
 	double	disorder;
 
-	if (!data || data->size_stack < 2)
+	if (!stack_A || stack_A->length < 2)
 		return ;
-	disorder = ft_disorder(data);
+	disorder = ft_disorder(stack_A);
 	if (disorder < 0.2)
-		ft_sort_simple(data);
+        selection_sort(stack_A, stack_B, bench_vr);
 	else if (disorder < 0.5)
-		ft_sort_medium(data);
+        chunk_sort(stack_A, stack_B, bench_vr);
 	else
-		ft_sort_complex(data);
+        radix_sort(stack_A, stack_B, bench_vr, 0);
 }
 

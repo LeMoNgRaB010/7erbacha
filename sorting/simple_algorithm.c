@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 03:40:22 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/01 09:01:57 by youmali          ###   ########.fr       */
+/*   Updated: 2026/12/01 21:10:42 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ void	selection_sort(stack *stackA, stack *stackB, bench *benvar)
 	while (stackA->length != 1)
 	{
 		pos = return_number_position(stackA, smallindex);
-		curr = stackA->head;
 		curr = peek(stackA);
 		while (curr->index != smallindex)
 		{
@@ -54,11 +53,6 @@ void	selection_sort(stack *stackA, stack *stackB, bench *benvar)
 		push_b(stackA, stackB, benvar);
 		smallindex++;
 	}
-	push_back(stackA, stackB, benvar);
-}
-
-void	push_back(stack *stackA, stack *stackB, bench *benvar)
-{
 	while (stackB->length)
 		push_a(stackA, stackB, benvar);
 }

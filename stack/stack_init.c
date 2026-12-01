@@ -6,44 +6,42 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:49:48 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/18 23:13:50 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:31:40 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 #include <stdlib.h>
 
-t_data	*ft_create_stack(int ac, char **av)
+stack	*ft_create_stack(int ac, char **av)
 {
 	int		i;
-	t_data	*stack;
-	t_stack	**tail;
+	stack	*s;
 
-	stack = malloc(sizeof(t_data));
-	if (!stack)
+	s = malloc(sizeof(stack));
+	if (!s)
 		return (NULL);
-	stack->stack = NULL;
-	stack->size_stack = 0;
-	tail = &stack->stack;
+	s->head = NULL;
+	s->length = 0;
 	i = 1;
 	while (i < ac)
 	{
 		if (!ft_is_option(av[i]))
 		{
-			if (!ft_parse_numbers(stack, av[i], &tail))
+			if (!ft_parse_numbers(s, av[i]))
 			{
-				ft_free_stack(stack);
-				free(stack);
+				ft_free_stack(s);
+				free(s);
 				return (NULL);
 			}
 		}
 		i++;
 	}
-	if (stack->size_stack == 0 || !ft_check_duplicates(stack))
+	if (s->length == 0 || !ft_check_duplicates(s))
 	{
-		ft_free_stack(stack);
-		free(stack);
+		ft_free_stack(s);
+		free(s);
 		return (NULL);
 	}
-	return (stack);
+	return (s);
 }

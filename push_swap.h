@@ -20,6 +20,9 @@ enum		ops_index
 	rrr
 };
 
+
+
+
 typedef struct
 {
 	t_list	*head;
@@ -34,15 +37,25 @@ typedef struct
 	int op[11]; /// allocation bench init
 }			bench;
 
+
+typedef struct s_options
+{
+	int				simple;
+	int				medium;
+	int				complex;
+	int				adaptive;
+    int             bench;
+}					t_options;
+
 double		ft_disorder(stack *stack);
 // stack operations
 void		push(stack *stack, t_list *node);
 t_list		*pop(stack *stack);
-void		stack_init(stack **stack, int argc, char **argv);
+//void		stack_init(stack **stack, int argc, char **argv);
 void		push_a(stack *stackA, stack *stackB, bench *benvar);
 void		push_b(stack *stackA, stack *stackB, bench *benvar);
 void	printf_stack(stack *stack); // hadi at7ayed a debugg
-void		clear_stack(stack **stack);
+void		ft_free_stack(stack *stack);
 t_list		*peek(stack *stack);
 // bench functions
 bench		*bench_init(stack *stackA);
@@ -70,7 +83,6 @@ void		assign_index(stack *stack);
 // simple algo
 void		selection_sort(stack *stackA, stack *stackB, bench *benvar);
 int			return_number_position(stack *stack, int smallindex);
-void		push_back(stack *stackA, stack *stackB, bench *benvar);
 
 // medium algo
 void		make_chunks(stack *stackA, stack *stackB, bench *benvar);
@@ -78,6 +90,9 @@ void		chunk_sort(stack *stackA, stack *stackB, bench *benvar);
 
 // complex algo
 void		radix_sort(stack *stackA, stack *stackB, bench *benvar, int nshift);
+
+void	ft_sort_adaptive(stack *stack_A, stack *stack_B, bench *bench_vr);
+
 // typedef struct s_data
 // {
 //     int value;
@@ -99,7 +114,8 @@ void		radix_sort(stack *stackA, stack *stackB, bench *benvar, int nshift);
 //     int adaptive;
 // } t_options;
 
-/*void ft_push(t_data *top, int value);
+/*
+void ft_push(t_data *top, int value);
 int			ft_pop(t_data *top, int *value);
 void		ft_free_stack(t_data *top);
 void		ft_display_stack(t_data *top);
@@ -117,12 +133,14 @@ void		ft_rr(t_data *a, t_data *b);
 void		ft_rra(t_data *a);
 void		ft_rrb(t_data *b);
 void		ft_rrr(t_data *a, t_data *b);
+*/
 
 int			ft_parse_options(int ac, char **av, t_options *options);
 int			ft_is_option(char *arg);
-int			ft_parse_numbers(t_data *stack, const char *str, t_stack ***tail);
-int			ft_check_duplicates(t_data *data);
+int			ft_parse_numbers(stack *stack, char *str);
+int			ft_check_duplicates(stack *data);
 
+/*
 void		ft_sort(t_data *data, t_options *options);
 void		ft_sort_selection(t_data *a, t_data *b);
 void		ft_sort_chunk(t_data *a, t_data *b);

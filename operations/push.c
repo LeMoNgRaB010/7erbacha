@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:56:46 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/01 16:07:43 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:33:20 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,3 @@ void push_b(stack *stackA, stack *stackB,bench *benvar)
     benvar->total_ops++;
 }
 
-/*void reverse_rotate_rrr(stack *stackA, stack *stackB, bench *benvar) 
-{
-reverse_rotate_a(stackA, benvar);
-reverse_rotate_b(stackB, benvar);
-ft_putstr_fd("rrr\n",1);
-if (!benvar)
-    return ;
-benvar->arr[rrr]++;
-benvar->total_ops++;
-}*/

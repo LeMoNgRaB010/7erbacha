@@ -6,20 +6,20 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 20:28:20 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/29 17:34:18 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:48:15 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ft_sort(t_data *data, t_options *options)
+void	ft_sort(stack *stack_A,stack *stack_B, bench *bench_vr, t_options *options)
 {
 	if (options->simple)
-		ft_sort_simple(data);
+		selection_sort(stack_A, stack_B, bench_vr);
 	else if (options->medium)
-		ft_sort_medium(data);
+		chunk_sort(stack_A, stack_B, bench_vr);
 	else if (options->complex)
-		ft_sort_complex(data);
+            radix_sort(stack_A, stack_B, bench_vr, 0);
 	else
-		ft_sort_adaptive(data);
+		ft_sort_adaptive(stack_A, stack_B, bench_vr);
 }

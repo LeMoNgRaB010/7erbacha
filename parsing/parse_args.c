@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:30 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/30 17:19:35 by youmali          ###   ########.fr       */
+/*   Updated: 2026/12/01 20:37:48 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@ int	ft_is_option(char *arg)
 		return (1);
 	if (!ft_strncmp(arg, "--adaptive", 11))
 		return (1);
+	if (!ft_strncmp(arg, "--bench", 8))
+		return (1);
 	return (0);
 }
 
@@ -46,6 +48,8 @@ static void	ft_set_option(char *arg, t_options *options)
 		options->complex = 1;
 	else if (!ft_strncmp(arg, "--adaptive", 11))
 		options->adaptive = 1;
+	else if (!ft_strncmp(arg, "--bench", 8))
+		options->bench = 1;
 }
 
 int	ft_parse_options(int ac, char **av, t_options *options)
