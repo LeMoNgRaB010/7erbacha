@@ -10,29 +10,29 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h" 
+#include "../push_swap.h"
 
-void assign_index(stack *stack)
+void	assign_index(stack *stack)
 {
-    t_list *curr;
-    t_list *curr2;
-    int i;
+	t_list	*curr;
+	t_list	*curr2;
+	int		i;
 
-    if(!stack)
-        return ;
-    i = 0;
-     curr = stack->head;
-    while (curr)
-    {
-        curr2 = stack->head;
-        i = 0;
-        while (curr2)
-        {
-            if (curr->content > curr2->content)
-                i++;
-            curr2 = curr2->next;
-        }
-        curr->index = i;
-        curr = curr->next;
-    }
+	if (!stack)
+		return ;
+	i = 0;
+	curr = stack->head;
+	while (curr)
+	{
+		curr2 = stack->head;
+		i = 0;
+		while (curr2)
+		{
+			if (curr->content > curr2->content)
+				i++;
+			curr2 = curr2->next;
+		}
+		curr->index = i;
+		curr = curr->next;
+	}
 }

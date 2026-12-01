@@ -6,26 +6,26 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:51:02 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/14 15:21:17 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:53:20 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ft_free_stack(t_data *top)
+void	ft_free_stack(stack *top)
 {
-	t_stack	*current;
-	t_stack	*tmp;
+	t_list	*current;
+	t_list	*tmp;
 
 	if (!top)
 		return ;
-	current = top->stack;
+	current = top->head;
 	while (current)
 	{
 		tmp = current->next;
 		free(current);
 		current = tmp;
 	}
-	top->stack = NULL;
-	top->size_stack = 0;
+	top->head = NULL;
+	top->length = 0;
 }
