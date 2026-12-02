@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:09:20 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/02 18:29:06 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:54:26 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,10 @@ int	main(int ac, char **av)
     bench *bench_vr;
 
 
-    bench_vr = malloc(sizeof(bench));
-    if (!bench_vr)
-        return 1;
 	stack_a = ft_create_stack(ac, av);
 	if (!stack_a)
 		return (write(2, "Error\n", 6), 1);
+    bench_vr = bench_init(stack_a);
 	stack_b = ft_init_stack();
 	if (!stack_b)
 		return (ft_free_stack(stack_a), free(stack_a), 1);
