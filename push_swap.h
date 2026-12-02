@@ -64,6 +64,7 @@ void		print_bench(bench *benvar);
 // opeations push.c
 void		swap_a(stack *stackA, bench *benvar);
 void		swap_b(stack *stackB, bench *benvar);
+void	swap_ss(stack *stackA, stack *stackB, bench *benvar);
 // operations helpers
 void		swap_helper(stack *stack);
 void		rotate_helper(stack *stack);
@@ -77,6 +78,8 @@ void		reverse_rotate_a(stack *stackA, bench *benvar);
 void		reverse_rotate_b(stack *stackB, bench *benvar);
 void		reverse_rotate_rrr(stack *stackA, stack *stackB, bench *benvar);
 
+void	ft_sort(stack *stack_A,stack *stack_B, bench *bench_vr, t_options *options);
+void	ft_sort_adaptive(stack *stack_A, stack *stack_B, bench *bench_vr);
 // sorting helper.c
 void		assign_index(stack *stack);
 
@@ -91,8 +94,9 @@ void		chunk_sort(stack *stackA, stack *stackB, bench *benvar);
 // complex algo
 void		radix_sort(stack *stackA, stack *stackB, bench *benvar, int nshift);
 
-void	ft_sort_adaptive(stack *stack_A, stack *stack_B, bench *bench_vr);
+stack	*ft_init_stack(void);
 
+int	ft_parse_options(int ac, char **av, t_options *options);
 // typedef struct s_data
 // {
 //     int value;
@@ -157,6 +161,9 @@ int			ft_count_inversions(int *arr, int size);
 double		ft_disorder(t_data *data);
 
 int			ft_is_sorted(t_data *a);
+
+
 */
 
+stack	*ft_create_stack(int ac, char **av);
 #endif

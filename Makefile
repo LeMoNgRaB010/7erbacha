@@ -8,22 +8,25 @@ LIBFT = $(LIBFT_DIR)/libft.a
 INCLUDES = -I. -I$(FT_PRINTF_DIR) -I$(LIBFT_DIR)
 
 SRC = main2.c \
-      operations_v2/stack_operations.c \
-      operations_v2/push.c \
-      operations_v2/rotations.c \
-      operations_v2/operations_helper.c \
-      sorting_v2/helpers.c \
-      sorting_v2/simple_algorithm.c \
-      sorting_v2/medium_algorithm.c \
-      sorting_v2/complex_algorithm.c \
-       metrics/disorder.c \
-      bench/bench.c \
-      #parsing/parse_args.c \
+      operations/reverse_rotate.c \
+      operations/push.c \
+      operations/rotate.c \
+      operations/swap.c \
+      sorting/simple_algorithm.c \
+      sorting/medium_algorithm.c \
+      sorting/complex_algorithm.c \
+	  sorting/helpers.c \
+	  metrics/disorder.c \
+      parsing/parse_args.c \
       parsing/parse_number.c \
       parsing/check_duplicates.c \
       stack/stack_init.c \
       stack/stack_free.c \
-      operations/push.c \
+	  stack/stack_utils.c \
+	  sorting/sort.c \
+	  sorting/sort_adaptive.c \
+      bench/bench.c
+      #operations/push.c \
       operations/rotate.c \
       operations/reverse_rotate.c \
       operations/swap.c \

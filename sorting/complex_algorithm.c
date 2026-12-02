@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:11:35 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/01 10:13:21 by youmali          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:04:05 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,5 @@ void	radix_sort(stack *stackA, stack *stackB, bench *benvar, int nshift)
 	while (stackB->length)
 		push_a(stackA, stackB, benvar);
 	if (stackA->length >> nshift)
-		radix_sort(stackA, stackB, benvar, ++nshift);
+		radix_sort(stackA, stackB, benvar, nshift + 1);
 }

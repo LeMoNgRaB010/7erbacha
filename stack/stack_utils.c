@@ -6,11 +6,12 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:57:23 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/01 15:57:46 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:32:11 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+#include <stdio.h>
 
 void	push(stack *stack, t_list *node)
 {
@@ -38,11 +39,10 @@ t_list	*peek(stack *stack)
 	return (stack->head);
 }
 
-/*
-void	printf_stack(stack *stack)
 /// hadi a zayda an 7ayed rabha ghir for debuggg
+void	printf_stack(stack *stack)
 {
-	t_list *curr;
+	t_list	*curr;
 
 	curr = stack->head;
 	while (curr)
@@ -52,4 +52,15 @@ void	printf_stack(stack *stack)
 		curr = curr->next;
 	}
 }
-*/
+
+stack	*ft_init_stack(void)
+{
+	stack	*stackB;
+
+	stackB = malloc(sizeof(stack));
+	if (!stackB)
+		return (NULL);
+	stackB->head = NULL;
+	stackB->length = 0;
+	return (stackB);
+}
