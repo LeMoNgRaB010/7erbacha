@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_puthex.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 15:53:06 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/04 21:22:16 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:49:46 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ int	ft_puthex(unsigned int nb, char c)
 	{
 		count += ft_puthex(nb / 16, c);
 	}
-	count += write(1, &s[nb % 16], 1);
+	count += write(2, &s[nb % 16], 1);
 	return (count);
 }

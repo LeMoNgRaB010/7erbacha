@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putptr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 16:15:14 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/04 21:20:51 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:50:10 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ int	ft_putptr(void *ptr)
 	count = 0;
 	if (!ptr)
 	{
-		count += write(1, "(nil)", 5);
+		count += write(2, "(nil)", 5);
 		return (count);
 	}
-	count += write(1, "0x", 2);
+	count += write(2, "0x", 2);
 	tmp = (size_t)ptr;
 	count += ft_print_hex(tmp);
 	return (count);

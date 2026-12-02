@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putchar.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 15:50:06 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/09 16:29:49 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:49:40 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,5 +17,5 @@ int	ft_putchar(int c)
 	unsigned char	ch;
 
 	ch = (unsigned char)c;
-	return (write(1, &ch, 1));
+	return (write(2, &ch, 1));
 }

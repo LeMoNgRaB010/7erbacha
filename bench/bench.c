@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:52:47 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/01 22:53:13 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:59:12 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,11 @@ bench	*bench_init(stack *stackA)
 
 void	print_bench(bench *benvar)
 {
-	ft_putstr_fd("[bench] disorder:", 2);
-	ft_putnbr_fd(benvar->disorder, 2);
-	ft_putstr_fd("%\n", 2);
-	ft_putstr_fd("[bench] strategy:", 2);
-	ft_putstr_fd(benvar->strategy, 2);
-	ft_putstr_fd("[bench] total_ops:", 2);
-	ft_putnbr_fd(benvar->total_ops, 2);
-}
+
+	ft_printf("[bench] disorder: %d%\n",benvar->disorder);
+	ft_printf("[bench] strategy: %s\n", benvar->strategy);
+	ft_printf("[bench] total_ops: %d\n", benvar->total_ops);
+	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",benvar->op[sa], benvar->op[sb], benvar->op[ss], benvar->op[pa], benvar->op[pb]);
+    ft_printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",benvar->op[ra], benvar->op[rb], benvar->op[rrs], benvar->op[rra], benvar->op[rrb], benvar->op[rrr]);
+
+}   

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 16:42:27 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/09 16:37:27 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:49:26 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	ft_get_conversion(char c, va_list *args)
 		return (ft_puthex(va_arg(*args, unsigned int), c));
 	else if (c == '%')
 		return (ft_putchar('%'));
-	return (write(1, "%", 1) + write(1, &c, 1));
+	return (write(2, "%", 1) + write(2, &c, 1));
 }
 
 int	ft_handele_format(const char *format, va_list *args)
@@ -50,7 +50,7 @@ int	ft_handele_format(const char *format, va_list *args)
 			written = ft_get_conversion(format[i], args);
 		}
 		else
-			written = write(1, &format[i], 1);
+			written = write(2, &format[i], 1);
 		if (written < 0)
 			return (-1);
 		count += written;

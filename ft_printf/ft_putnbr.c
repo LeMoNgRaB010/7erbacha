@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putnbr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 16:00:40 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/04 21:24:37 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:50:00 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,12 @@ int	ft_putnbr(int nb)
 	count = 0;
 	if (nb == -2147483648)
 	{
-		count += write(1, "-2147483648", 11);
+		count += write(2, "-2147483648", 11);
 		return (count);
 	}
 	if (nb < 0)
 	{
-		count += write(1, "-", 1);
+		count += write(2, "-", 1);
 		nb = -nb;
 	}
 	if (nb > 9)

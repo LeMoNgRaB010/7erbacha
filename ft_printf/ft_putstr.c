@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 16:11:18 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/04 21:18:26 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:50:18 by youmali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,12 @@ int	ft_putstr(char *s)
 	int	i;
 
 	if (!s)
-		return (write(1, "(null)", 6));
+		return (write(2, "(null)", 6));
 	count = 0;
 	i = 0;
 	while (s[i])
 	{
-		count += write(1, &s[i], 1);
+		count += write(2, &s[i], 1);
 		i++;
 	}
 	return (count);
